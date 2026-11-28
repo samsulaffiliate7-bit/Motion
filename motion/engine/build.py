@@ -194,6 +194,28 @@ def _sfx_gen(name):
     return [x / pk for x in out]
 
 
+# ---- musik latar prosedural (pemilik 28 Nov: boleh dicoba; dipakai versi IG, TikTok/YouTube tanpa musik untuk uji A/B) ----
+# MUSIC = "tegang" di episode.py -> tulis juga narration_musik.wav (narasi + sfx + musik, musik diredam saat ada suara).
+def _musik(n, kind="tegang"):
+    import math, random
+    rnd = random.Random(3); out = [0.0] * n; sr = SR
+    chords = [(110.0, 130.81, 164.81), (98.0, 116.54, 146.83), (87.31, 103.83, 130.81), (103.83, 123.47, 155.56)]   # Am, Gm, Fm, G#m: gelap, turun
+    bar = 4.0
+    lp = 0.0
+    for i in range(n):
+        t = i / sr; ch = chords[int(t / bar) % 4]; ph = (t % bar) / bar
+        env = min(1, t / 2.5) * min(1, (n / sr - t) / 1.5)
+        pad = sum(math.sin(2 * math.pi * f * t + k) + .35 * math.sin(2 * math.pi * f * 2.003 * t) for k, f in enumerate(ch)) / 4.5
+        pad *= .55 + .45 * math.sin(2 * math.pi * t / 7.3) ** 2
+        sub = .6 * math.sin(2 * math.pi * ch[0] / 2 * t)
+        beat = (t % 1.0); kick = math.exp(-beat / .09) * math.sin(2 * math.pi * (52 + 40 * math.exp(-beat / .03)) * beat) * 1.4
+        lp += .02 * (rnd.uniform(-1, 1) - lp); air = lp * 2.2 * (.5 + .5 * math.sin(2 * math.pi * t / 5.1))
+        tick = math.exp(-((t * 2) % 1.0) / .01) * math.sin(2 * math.pi * 3100 * t) * .25 if int(t / bar) % 2 else 0
+        out[i] = env * (pad * .55 + sub * .35 + kick * .5 + air * .25 + tick)
+    pk = max(abs(x) for x in out) or 1
+    return [x / pk for x in out]
+
+
 def main():
     acc, ep = sys.argv[1], sys.argv[2]
     key = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
@@ -299,6 +321,16 @@ def main():
             if i + j < len(buf): buf[i + j] = max(-32768, min(32767, buf[i + j] + int(x * 9800 * vol)))
     w = wave.open(f"{outdir}/narration.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes(struct.pack("<%dh" % len(buf), *buf)); w.close()
+    if getattr(mod, "MUSIC", None):   # versi bermusik (IG): musik diredam (ducking) saat narasi bicara
+        m = _musik(len(buf), mod.MUSIC); voice = [0] * len(buf)
+        for at, pcm in clips:
+            i0 = int(at * SR); voice[max(0, i0 - SR // 5):i0 + len(pcm) + SR // 5] = [1] * len(voice[max(0, i0 - SR // 5):i0 + len(pcm) + SR // 5])
+        g, mb = .0, []
+        for i, x in enumerate(m):
+            g += ((.35 if voice[i] else 1.0) - g) * .0004
+            mb.append(max(-32768, min(32767, buf[i] + int(x * 11000 * g))))
+        w = wave.open(f"{outdir}/narration_musik.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(struct.pack("<%dh" % len(mb), *mb)); w.close(); print("narration_musik.wav ok (versi IG)")
 
     tl = dict(w=1080, h=1920, fps=30, duration=total, theme=cfg["theme"], style=cfg["style"], engine="3d",
               brand=dict(name=cfg["name"], handle=cfg["handle"], tagline=cfg["tagline"], disclaimer=cfg["disclaimer"], logo=cfg.get("logo")),
