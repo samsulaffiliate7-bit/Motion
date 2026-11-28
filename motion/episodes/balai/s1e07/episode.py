@@ -24,7 +24,7 @@ def compute():
     unit = d["susulan"]["like"] // 10; karung, ikat = unit - unit // 2, unit // 2
     assert unit == 620 and (karung, ikat) == (310, 310) and d["vote"]["gabung"] > d["vote"]["B"] > d["vote"]["A"]
     pen = s["penyintas"] + d["susulan"]["follow_tt"]
-    return dict(hud=dict(judul="DESA TERAKHIR", hari="PART 1/5", items=[f"🧍 {pen} PENYINTAS", f"🌾 {s['beras'] + karung} KARUNG", f"🎋 {s['bambu'] + ikat} BAMBU"]), pen=pen)
+    return dict(hud=dict(judul="DESA TERAKHIR", hari="EPS 7 · PART 1/5", items=[f"🧍 {pen} PENYINTAS", f"🌾 {s['beras'] + karung} KARUNG", f"🎋 {s['bambu'] + ikat} BAMBU"]), pen=pen)
 
 
 SCENES = [

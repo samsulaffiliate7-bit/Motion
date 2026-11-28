@@ -105,7 +105,7 @@ const LABEL2 = (root, html, top = 250) => X.ab({ left: 0, top, width: 1080, text
 export const SHOTS = {
   P1_HOOK(s, root) {   // POV mata kamu di balik gerbang gelap: gerbang pelan terbuka, ratusan zombie di luar. JAM 2 PAGI
     const [sc, D] = GELAP(); const K = kawanan(sc, 700, [0, 0, RF + 40], 46, 26, [0, 0, -.35]); const cam = camera(48);
-    const lab = LABEL2(root, 'PART 1/5 · MALAM PENYERBUAN'); const big = BIG(root, 'JAM 2 PAGI', { top: 330, fontSize: '130px' }); big.style.opacity = lab.style.opacity = 1;
+    const lab = LABEL2(root, 'EPISODE 7 · PART 1/5'); const big = BIG(root, 'JAM 2 PAGI', { top: 330, fontSize: '130px' }); big.style.opacity = lab.style.opacity = 1;
     const sub = BIG(root, 'kamu disuruh keluar gerbang', { top: 500, fontSize: '50px', color: '#FFD0A0' });
     return { scene: sc, cam, upd(t, dur) { K.upd(t); const tk = at(s, 'keluar', dur * .75); D.gate.userData.set(Math.PI / 2 * .9 * E.inout(seg(t, tk - .3, dur)));
       const bob = Math.sin(t * 2.2) * .02; cam.position.set(.2, 1.62 + bob, RF - 4.5 + t * .25); cam.lookAt(0, 1.4, RF + 12);
