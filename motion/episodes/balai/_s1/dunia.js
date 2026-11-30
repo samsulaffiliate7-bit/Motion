@@ -84,12 +84,14 @@ export function desaTerakhir(sc, o = {}) {
   for (let k = 0; k < 900; k++) { const [bx, bz, br, bh] = BUKIT[k % 5]; const a = R() * Math.PI * 2, d = Math.sqrt(R()) * br * .92; const x = bx + Math.cos(a) * d, z = bz + Math.sin(a) * d * .9; const y = bh * (1 - d / br) - .4; const s = 1 + R() * 1.1;
     put(tk, [x, y + .5 * s, z], [s, s, s]); put(cr, [x, y + 1.9 * s, z], [s, s, s], R() * 3, ['#3F7A3A', '#4E8A44', '#2F6A3A', '#5E9A4A'][Math.floor(R() * 4)]) }
   sc.add(tk); sc.add(cr);
+  // o.jebol = [sudut, setengah lebar rad]: lubang pagar (Ep 8 pagar timur = [0, .07])
+  const JB = a => !!o.jebol && Math.abs(Math.atan2(Math.sin(a - o.jebol[0]), Math.cos(a - o.jebol[0]))) < o.jebol[1];
   // pagar bambu melingkar (runcing), dua lapis palang, celah gerbang di selatan
   const gap = 4.2 / RF, N = Math.round(2 * Math.PI * RF / .3), pole = inst(new THREE.CylinderGeometry(.11, .12, 1, 6), N), tip = inst(new THREE.ConeGeometry(.12, .4, 6), N);
-  for (let k = 0; k < N; k++) { const a = k / N * Math.PI * 2; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a)) - Math.PI / 2) < gap) continue; const h = 2.6 + R() * .5, x = Math.cos(a) * RF, z = Math.sin(a) * RF, c = ['#C9B06A', '#B89E5A', '#D6BE7A', '#A88E50'][k % 4];
+  for (let k = 0; k < N; k++) { const a = k / N * Math.PI * 2; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a)) - Math.PI / 2) < gap || JB(a)) continue; const h = 2.6 + R() * .5, x = Math.cos(a) * RF, z = Math.sin(a) * RF, c = ['#C9B06A', '#B89E5A', '#D6BE7A', '#A88E50'][k % 4];
     put(pole, [x, h / 2, z], [1, h, 1], 0, c); put(tip, [x, h + .2, z], [1, 1, 1], 0, c) }
   sc.add(pole); sc.add(tip);
-  const bar = inst(new THREE.BoxGeometry(1, .09, .09), 400); for (let k = 0; k < 200; k++) { const a = (k + .5) / 200 * Math.PI * 2; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a)) - Math.PI / 2) < gap + .01) continue; [.8, 1.9].forEach(y => put(bar, [Math.cos(a) * (RF + .14), y, Math.sin(a) * (RF + .14)], [2 * Math.PI * RF / 200 + .1, 1, 1], -a + Math.PI / 2, '#8A6E3A')) } sc.add(bar);
+  const bar = inst(new THREE.BoxGeometry(1, .09, .09), 400); for (let k = 0; k < 200; k++) { const a = (k + .5) / 200 * Math.PI * 2; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a)) - Math.PI / 2) < gap + .01 || JB(a)) continue; [.8, 1.9].forEach(y => put(bar, [Math.cos(a) * (RF + .14), y, Math.sin(a) * (RF + .14)], [2 * Math.PI * RF / 200 + .1, 1, 1], -a + Math.PI / 2, '#8A6E3A')) } sc.add(bar);
   // obor di sepanjang pagar (api = emisif, menyala lewat out.obor(on))
   const NT = 44, tp = inst(new THREE.CylinderGeometry(.06, .08, 1, 6), NT), fl = inst(new THREE.IcosahedronGeometry(.32, 0), NT, { color: '#FFB347', emissive: '#FF8A1E', emissiveIntensity: 1.6, cast: false }); out.torch = [];
   for (let k = 0; k < NT; k++) { const a = (k + .5) / NT * Math.PI * 2; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a)) - Math.PI / 2) < gap + .05) continue; const x = Math.cos(a) * (RF - .6), z = Math.sin(a) * (RF - .6);
