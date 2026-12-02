@@ -147,3 +147,6 @@ Aturan isi jadwal baru:
 | 2026-12-01 | balai | s1e08 | TikTok | 12:23 | C | 6b0d91d9aa0bb10aeceec2eb | cover |
 | 2026-12-01 | balai | s1e08 | IG | 14:38 | D | 6b0d91d91caba6140447ced7 | cover, musik |
 | 2026-12-01 | balai | s1e08 | YouTube | 17:12 | E | 6b0d91daaa0bb10aeceec341 | |
+| 2026-12-02 | balai | s1e00r | IG | 12:47 | C | 6b0f84fb935d08bd4f7ffb95 | cover, musik, tayang ulang |
+| 2026-12-02 | balai | s1e00r | YouTube | 13:58 | C | 6b0f84fc4b31d1fbea615a9a | tayang ulang |
+| 2026-12-02 | balai | s1e00r | TikTok | 15:19 | D | 6b0f84fd05d470ba29ba1633 | cover, tayang ulang |
