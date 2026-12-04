@@ -23,3 +23,20 @@ Pelajaran:
 1. Judul YouTube: "Wabah Zombie Hari ke-N: <kejadian> | Kamu Pilih A atau B? #shorts" + tag zombie survival, stickman zombie apocalypse.
 2. Detik 0: "KEBANYAKAN KALIAN PILIH B (35 LAWAN 1)" + bunyi.
 3. Format "Hari ke-N" cocok dengan pencarian "day 1 to day 100 / 30 days zombie".
+
+## 4 Des 2026 · Riset film penuh (long-form) zombie Indonesia
+Sumber: TikTok @seorangpenyintas lewat TikWM (Repliz, gratis) + vidIQ youtube_search (5 kredit, sisa 47).
+
+### TikTok @seorangpenyintas (animasi, mahasiswa terkunci di kos, "satu video = satu hari")
+| Post | Views | Like | Share | Catatan |
+|---|---|---|---|---|
+| "21 Hari Terkurung di Kamar Kos Saat Wabah Zombie" (FILM Hari 0-20) | 2,48 jt | 238 rb | 25,4 rb | 8,3 rb komen; komentar teratas: "ga pelit durasi", "kirain hari ke-23 taunya full 0-21" |
+| "33 Hari Bertahan Hidup dari Wabah Zombie (Film Penuh 3D)" | 1,38 jt (±1 hari) | 128 rb | 13,5 rb | versi 3D, deskripsi + chapter |
+| Episode harian terbaik (Hari 23) | 404 rb | 35 rb | 3,8 rb | episode biasa 60-400 rb |
+Pelajaran: FILM GABUNGAN = 6-10x episode biasa. Judul = "[N Hari] + [tempat sehari-hari] + Wabah Zombie". Deskripsi: logline 2 kalimat (siapa, terjebak di mana, 3 benda konkret: "tiga bungkus mi instan, satu skripsi") + "narator yang tidak selalu bisa dipercaya" + daftar chapter berstempel waktu. Nama chapter bertema dunia tokoh ("BAB I: Pendahuluan", "BAB II: Tinjauan Persediaan" = lelucon skripsi) -> komentar teratas 23 rb like soal "bab 1 kukira babi". Disclaimer fiksi di caption. Teaser "Kami akan segera kembali" sebelum versi baru.
+
+### YouTube long-form zombie Indonesia (Jun-Des 2026, urut views, 4-20 mnt)
+- "POV: Kamu Kasir Minimarket Saat Wabah Zombie Datang (30 Hari)" · Jam Malam · 1,02 jt views, channel 5 rb subs, 11:31, stickman, chapter, Part 1-6 tempat berganti (minimarket -> stasiun -> tol -> kapal -> pulau).
+- "Minuman Energi Gratis Mengubah Jakarta Jadi Kota Zombie | Animasi Full Season 1" · 475 rb, channel 19,7 rb subs (63x rata2), 15:40, "animasi digambar dengan kode, narasi suara sintetis" (mirip kita), chapter "Hari 1 – ...", deskripsi tutup dengan "Season 2 segera tayang" + pertanyaan "kamu pilih bertahan di mana?".
+- Survival "Ghibli" 13-16 mnt: 400-600 rb dari channel <10 rb subs (outlier 60-185x).
+Pola: premis "orang biasa + tempat yang dikenal + wabah zombie", angka hari/durasi di judul, "Full Season 1"/"Film Penuh", chapter, trik bertahan yang masuk akal, teaser season berikut.
