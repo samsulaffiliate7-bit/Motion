@@ -26,6 +26,7 @@ async function worker(browser, times, outFn, q) {
   await page.waitForFunction(() => typeof window.init === 'function');
   await page.evaluate(tl => init(tl), TL);
   if (rest.includes('--nocap')) await page.evaluate(() => { const c = document.getElementById('cap'); if (c) c.style.opacity = '0' });
+  if (rest.includes('--noov')) await page.evaluate(() => { const o = document.getElementById('ov'); if (o) o.style.visibility = 'hidden' }) // frame bersih untuk thumbnail
   for (const [i, t] of times) {
     await page.evaluate(t => renderAt(t), t);
     await page.screenshot({ path: outFn(i), type: 'jpeg', quality: q });
@@ -49,8 +50,11 @@ async function worker(browser, times, outFn, q) {
   const jobs = Array.from({ length: W }, () => []);
   for (let i = 0; i < n; i++) jobs[i % W].push([i, i / fps]);
   const t0 = Date.now();
-  await Promise.all(jobs.map(j => worker(browser, j, i => path.join(fdir, `f_${String(i).padStart(5, '0')}.jpg`), 92)));
-  await browser.close(); srv.close();
+  // satu browser per worker: proses GPU SwiftShader tiap browser cuma 1 inti, jadi browser bersama = 1 CPU saja
+  const args = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+  const bs = [browser, ...await Promise.all(Array.from({ length: W - 1 }, () => chromium.launch({ args })))];
+  await Promise.all(jobs.map((j, k) => worker(bs[k], j, i => path.join(fdir, `f_${String(i).padStart(5, '0')}.jpg`), 92)));
+  await Promise.all(bs.map(b => b.close())); srv.close();
   console.log(`frames: ${n} dalam ${((Date.now() - t0) / 1000).toFixed(0)} dtk`);
   const out = path.join(dir, `${acc}-${ep}.mp4`);
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(fps), '-i', path.join(fdir, 'f_%05d.jpg'), '-i', path.join(dir, 'narration.wav'),
