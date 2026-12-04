@@ -46,14 +46,18 @@ async function worker(browser, times, outFn, q) {
   }
   if (TL.draft && !rest.includes('--allow-draft')) { console.error('timeline DRAF (tanpa TTS): hanya untuk --stills. Bangun ulang tanpa --draft dulu.'); process.exit(2) }
   const fps = TL.fps, n = Math.ceil(TL.duration * fps), W = +opt('workers', 4);
-  const fdir = path.join(dir, 'frames'); fs.rmSync(fdir, { recursive: true, force: true }); fs.mkdirSync(fdir, { recursive: true });
+  const fdir = path.join(dir, 'frames'), fn = i => path.join(fdir, `f_${String(i).padStart(5, '0')}.jpg`);
+  // --resume: lanjutkan frame yang sudah ada (container bisa di-reset); 8 frame terbaru dibuang karena bisa setengah tertulis
+  if (rest.includes('--resume') && fs.existsSync(fdir)) { fs.readdirSync(fdir).map(f => path.join(fdir, f)).sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs).slice(0, 8).forEach(f => fs.rmSync(f)) }
+  else fs.rmSync(fdir, { recursive: true, force: true });
+  fs.mkdirSync(fdir, { recursive: true });
   const jobs = Array.from({ length: W }, () => []);
-  for (let i = 0; i < n; i++) jobs[i % W].push([i, i / fps]);
+  for (let i = 0, k = 0; i < n; i++) if (!fs.existsSync(fn(i))) jobs[k++ % W].push([i, i / fps]);
   const t0 = Date.now();
   // satu browser per worker: proses GPU SwiftShader tiap browser cuma 1 inti, jadi browser bersama = 1 CPU saja
   const args = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
   const bs = [browser, ...await Promise.all(Array.from({ length: W - 1 }, () => chromium.launch({ args })))];
-  await Promise.all(jobs.map((j, k) => worker(bs[k], j, i => path.join(fdir, `f_${String(i).padStart(5, '0')}.jpg`), 92)));
+  await Promise.all(jobs.map((j, k) => worker(bs[k], j, fn, 92)));
   await Promise.all(bs.map(b => b.close())); srv.close();
   console.log(`frames: ${n} dalam ${((Date.now() - t0) / 1000).toFixed(0)} dtk`);
   const out = path.join(dir, `${acc}-${ep}.mp4`);
