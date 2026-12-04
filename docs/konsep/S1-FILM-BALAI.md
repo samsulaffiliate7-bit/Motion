@@ -43,3 +43,10 @@ Permintaan pemilik 4 Des: rekap Ep 0-10 jadi satu film horizontal 15-20 mnt, ren
 - IG Reels lewat API: batas ±15 mnt. Kalau film > 15 mnt ditolak, IG dapat versi potong ≤ 15 mnt (tanpa Agenda 5 dan 8) atau dibagi Part 1/2.
 - TikTok lewat API: batas durasi tergantung akun (bisa 10 mnt). Kalau ditolak, pemilik unggah manual file yang sama.
 - YouTube: aman (video panjang biasa, bukan Shorts).
+
+## Keputusan pemilik (4 Des)
+- Judul: no. 2 "12 Malam Bertahan di Desa Terakhir Saat Wabah Zombie | Animasi Full Season 1".
+- Musik latar pelan di film: boleh.
+- Season 2 = D "Jalan ke Pelabuhan" (truk + gerobak menuju kapal terakhir, tiap episode tempat baru: pasar, terminal, tol, pelabuhan). Pasca-kredit 1: tangan hijau memungut peci ("Saudara-saudara..."); pasca-kredit 2: peta rute merah + radio "Kapal terakhir berangkat 30 hari lagi."
+- Agenda 9 = gabungan 1 + 4: menyelinap ke gudang beras kota, Pak Kardi jatuhkan kaleng, terjebak semalam di minimarket bersama 31 penyintas, subuh dari atap melihat gerombolan raksasa dipimpin Pak Kades zombie menuju desa.
+- Mesin: mode 16:9 jadi (episode.py `FORMAT = "16:9"` -> timeline 1920x1080; vertikal tidak berubah). Contoh: S1-FILM-contoh-169.jpg (shot Ep 10 apa adanya; teks besar masih tata letak vertikal, shot film akan ditulis ulang untuk layar lebar).

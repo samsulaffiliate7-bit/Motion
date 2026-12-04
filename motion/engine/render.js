@@ -20,7 +20,7 @@ function serve() {
 }
 
 async function worker(browser, times, outFn, q) {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: TL.w || 1080, height: TL.h || 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('PAGE ERROR', e.message); process.exitCode = 1 });
   await page.goto(player);
   await page.waitForFunction(() => typeof window.init === 'function');

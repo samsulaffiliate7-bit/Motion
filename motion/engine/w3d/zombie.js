@@ -11,7 +11,7 @@ export const SHOTS = {};
 
 export function chrome(ctx) {
   const v = ctx.TL.vars.hud || {};
-  ctx.ab({ left: 0, top: 0, width: 1080, height: 1920, zIndex: 7, pointerEvents: 'none', background: 'radial-gradient(ellipse 80% 64% at 50% 46%, rgba(20,34,18,0) 62%, rgba(20,34,18,.34) 100%), linear-gradient(180deg, rgba(255,214,150,.08), rgba(255,214,150,0) 40%)' }, ctx.ov);
+  ctx.ab({ left: 0, top: 0, width: ctx.W || 1080, height: ctx.H || 1920, zIndex: 7, pointerEvents: 'none', background: 'radial-gradient(ellipse 80% 64% at 50% 46%, rgba(20,34,18,0) 62%, rgba(20,34,18,.34) 100%), linear-gradient(180deg, rgba(255,214,150,.08), rgba(255,214,150,0) 40%)' }, ctx.ov);
   const chip = t => `<div style="background:rgba(30,42,28,.9);color:${BONE};font-size:27px;letter-spacing:1.5px;padding:8px 18px;border-radius:8px;border:1px solid #ffffff26;box-shadow:0 6px 14px #00000055">${t}</div>`;
   hud = ctx.ab({ left: 36, top: 52, zIndex: 8, fontFamily: FONT, fontWeight: 700 }, ctx.ov,
     `<div style="display:inline-flex;align-items:stretch;box-shadow:0 8px 18px #00000060;border-radius:10px;overflow:hidden">
@@ -19,7 +19,7 @@ export function chrome(ctx) {
       <div style="background:${BONE};color:${MOSS};font-size:34px;font-weight:800;padding:6px 18px;letter-spacing:1px">${v.hari || ''}</div></div>
      <div style="display:flex;gap:10px;margin-top:10px">${(v.items || []).map(chip).join('')}</div>`);
   label = ctx.ab({ left: 0, top: 236, zIndex: 8, fontFamily: FONT }, ctx.ov);
-  fog = ctx.ab({ left: 0, top: 0, width: 1080, height: 1920, zIndex: 9, pointerEvents: 'none', opacity: 0 }, ctx.ov);
+  fog = ctx.ab({ left: 0, top: 0, width: ctx.W || 1080, height: ctx.H || 1920, zIndex: 9, pointerEvents: 'none', opacity: 0 }, ctx.ov);
 }
 export function frame(T, idx, t) {
   const s = X.TL.scenes[idx];

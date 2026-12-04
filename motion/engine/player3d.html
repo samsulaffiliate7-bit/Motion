@@ -19,28 +19,29 @@ import { THREE, clamp, lerp, seg, E } from './w3d/kit.js';
 const PX = new Set(['left','top','right','bottom','width','height','fontSize','padding']);
 const ab = (css, parent, html) => { const e = document.createElement('div'); e.style.position = 'absolute'; for (const k in css) { const v = css[k]; e.style[k] = (typeof v === 'number' && PX.has(k)) ? v + 'px' : v } if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e };
 const pop = (el, p, extra = '') => { el.style.opacity = p > 0 ? 1 : 0; el.style.transform = `${extra} scale(${p > 0 ? E.back(Math.min(1, p)) : 0})` };
-let TL, TH, R, ov, capEl, shots = [], style, cur = -1;
+let TL, TH, R, ov, capEl, shots = [], style, cur = -1, W = 1080, H = 1920;
 const V = new THREE.Vector3();
 window.init = async tl => {
-  TL = tl; TH = tl.theme; ov = document.getElementById('ov');
+  TL = tl; TH = tl.theme; ov = document.getElementById('ov'); W = tl.w || 1080; H = tl.h || 1920; globalThis.ASPECT = W / H;
+  for (const id of ['stage', 'gl', 'ov']) { const e = document.getElementById(id); e.style.width = W + 'px'; e.style.height = H + 'px' } const cv = document.getElementById('gl'); cv.width = W; cv.height = H;
   await Promise.all(['800 40px Baloo','700 40px Baloo','800 40px Poppins','700 40px Poppins','700 40px Fredoka','800 40px Nunito'].map(f => document.fonts.load(f)));
   ov.style.fontFamily = `${TH.font || 'Baloo'},Baloo,sans-serif`;
   R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
-  R.setPixelRatio(1); R.setSize(1080, 1920, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = TH.exposure || 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
   const cue = (s, rx, fb) => { if (!rx) return fb; const c = TL.caps.find(c => c.t0 >= s.start - .01 && c.t0 < s.start + s.dur && rx.test(c.text)); return c ? c.t0 - s.start - .15 : fb };
-  const ctx = { TL, TH, ab, pop, ov, cue, C: (s, x, fb) => x == null ? fb : (typeof x === 'number' ? x : cue(s, new RegExp(x, 'i'), fb)),
-    proj: (obj, cam, off = [0, 0, 0]) => { cam.updateMatrixWorld(); obj.updateWorldMatrix(true, false); V.set(...off).applyMatrix4(obj.matrixWorld).project(cam); return [(V.x + 1) / 2 * 1080, (1 - V.y) / 2 * 1920, V.z] } };
+  const ctx = { TL, TH, ab, pop, ov, cue, W, H, wide: W > H, C: (s, x, fb) => x == null ? fb : (typeof x === 'number' ? x : cue(s, new RegExp(x, 'i'), fb)),
+    proj: (obj, cam, off = [0, 0, 0]) => { cam.updateMatrixWorld(); obj.updateWorldMatrix(true, false); V.set(...off).applyMatrix4(obj.matrixWorld).project(cam); return [(V.x + 1) / 2 * W, (1 - V.y) / 2 * H, V.z] } };
   style = await import(`./w3d/${tl.style}.js`);
   await style.setup(ctx);
   // shot episode (episodes/<akun>/<ep>/shots.js) + arsip shot lama (<style>_lama.js) bila perlu
   if (tl.shots) Object.assign(style.SHOTS, (await import('../' + tl.shots)).SHOTS);
   if (tl.scenes.some(s => !style.SHOTS[s.type])) { try { const L = await import(`./w3d/${tl.style}_lama.js`); for (const k in L.SHOTS) if (!style.SHOTS[k]) style.SHOTS[k] = L.SHOTS[k] } catch (e) { } }
-  for (const s of tl.scenes) { const root = ab({ left: 0, top: 0, width: 1080, height: 1920 }, ov); root.style.display = 'none'; const sh = style.SHOTS[s.type](s, root, ctx); sh.root = root; sh.s = s; shots.push(sh) }
+  for (const s of tl.scenes) { const root = ab({ left: 0, top: 0, width: W, height: H }, ov); root.style.display = 'none'; const sh = style.SHOTS[s.type](s, root, ctx); sh.root = root; sh.s = s; shots.push(sh) }
   style.chrome && style.chrome(ctx);
   // logo
   if (tl.brand.logo) { const b = ab({ right: 54, top: 58, width: 104, height: 104, borderRadius: '50%', background: '#fff', border: `6px solid ${TH.ink}`, overflow: 'hidden', zIndex: 8 }, ov); const im = document.createElement('img'); im.src = '../' + tl.brand.logo; Object.assign(im.style, { width: '100%', height: '100%', objectFit: 'cover' }); b.appendChild(im); await new Promise(r => { if (im.complete) r(); im.onload = r; im.onerror = r }) }
-  capEl = ab({ left: 50, top: 1450, width: 980, height: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10 }, ov); capEl.id = 'cap';
+  capEl = ab(W > H ? { left: 200, top: H - 210, width: W - 400, height: 160, fontSize: '58px' } : { left: 50, top: 1450, width: 980, height: 200 }, ov); Object.assign(capEl.style, { display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10 }); capEl.id = 'cap';
   window.__ready = true;
 };
 window.renderAt = T => {
@@ -48,7 +49,7 @@ window.renderAt = T => {
   const sh = shots[idx], s = sh.s, t = Math.max(0, T - s.start);
   shots.forEach((x, i) => x.root.style.display = i === idx ? 'block' : 'none');
   sh.upd(t, s.dur, T);
-  if (sh.render) sh.render(R); else { R.setScissorTest(false); R.setViewport(0, 0, 1080, 1920); R.render(sh.scene, sh.cam) }
+  if (sh.render) sh.render(R); else { R.setScissorTest(false); R.setViewport(0, 0, W, H); R.render(sh.scene, sh.cam) }
   style.frame && style.frame(T, idx, t);
   const c = TL.caps.find(c => T >= c.t0 && T < c.t1 + .08);
   if (c) { const html = c.words.map(([w, h, tw]) => { const st = tw == null ? 0 : tw, q = seg(T, st, st + .14), vis = T >= st;

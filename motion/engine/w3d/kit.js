@@ -62,7 +62,7 @@ export function newScene(o = {}) {
   Object.assign(sun.shadow.camera, { left: -S, right: S, top: S, bottom: -S, near: .5, far: 80 }); sun.shadow.bias = -.0005; sc.add(sun);
   sc.userData = { hemi, sun }; return sc;
 }
-export function camera(fov = 38) { return new THREE.PerspectiveCamera(fov, 1080 / 1920, .1, 400) }
+export function camera(fov = 38) { return new THREE.PerspectiveCamera(fov, globalThis.ASPECT || 1080 / 1920, .1, 400) }
 // orbit kamera: sudut (deg), tinggi, jarak, target
 export function orbit(cam, ang, h, dist, tgt = [0, 0, 0]) {
   const a = ang * Math.PI / 180; cam.position.set(tgt[0] + Math.sin(a) * dist, tgt[1] + h, tgt[2] + Math.cos(a) * dist); cam.lookAt(...tgt);

@@ -332,7 +332,8 @@ def main():
         w = wave.open(f"{outdir}/narration_musik.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes(struct.pack("<%dh" % len(mb), *mb)); w.close(); print("narration_musik.wav ok (versi IG)")
 
-    tl = dict(w=1080, h=1920, fps=30, duration=total, theme=cfg["theme"], style=cfg["style"], engine="3d",
+    wide = getattr(mod, "FORMAT", "9:16") == "16:9"
+    tl = dict(w=1920 if wide else 1080, h=1080 if wide else 1920, fps=30, duration=total, theme=cfg["theme"], style=cfg["style"], engine="3d",
               brand=dict(name=cfg["name"], handle=cfg["handle"], tagline=cfg["tagline"], disclaimer=cfg["disclaimer"], logo=cfg.get("logo")),
               scenes=scenes, caps=caps, vars=v, draft=draft, sfx=[dict(t=a, name=b, vol=c) for a, b, c in sfxs])
     if os.path.exists(f"{epdir}/shots.js"): tl["shots"] = f"episodes/{acc}/{ep}/shots.js"   # shot 3D khusus episode ini
