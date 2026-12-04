@@ -150,3 +150,6 @@ Aturan isi jadwal baru:
 | 2026-12-02 | balai | s1e09 | IG | 12:47 | C | 6b0f8d7305d470ba29bc1faa | cover, musik |
 | 2026-12-02 | balai | s1e09 | YouTube | 13:58 | C | 6b0f8d744b31d1fbea636903 | |
 | 2026-12-02 | balai | s1e09 | TikTok | 15:19 | D | 6b0f8d74935d08bd4f820cb8 | cover |
+| 2026-12-04 | balai | s1e10 | YouTube | 13:21 | C | 6b12390a3296c638c1c4a6ce | final S1 |
+| 2026-12-04 | balai | s1e10 | IG | 14:46 | D | 6b12390b90d05569cc9df067 | cover, musik, final S1 |
+| 2026-12-04 | balai | s1e10 | TikTok | 16:37 | D | 6b12390c90d05569cc9df085 | cover, final S1 |
