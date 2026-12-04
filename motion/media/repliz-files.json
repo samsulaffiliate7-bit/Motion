@@ -629,5 +629,14 @@
  "cover-balai-s1e10": {
   "id": "6b1238d890d05569cc9de2ac",
   "url": "https://storage.repliz.com/uploads/6ad2daf7601f5a03619a471c/12907370-ff1d-40e7-be41-b93fc8c55b6a.jpg"
+ },
+ "balai-film-s1": {
+  "id": "6b1343e9c76466d84f55408f",
+  "url": "https://storage.repliz.com/uploads/6ad2daf7601f5a03619a471c/093f3691-d60e-4170-865f-532f23020244.mp4",
+  "cover": "https://storage.repliz.com/uploads/6ad2daf7601f5a03619a471c/964ecea3-eb05-4eb8-9e61-eff6b9caa3f6.jpg"
+ },
+ "cover-balai-film-s1": {
+  "id": "6b1343eac76466d84f5540bc",
+  "url": "https://storage.repliz.com/uploads/6ad2daf7601f5a03619a471c/964ecea3-eb05-4eb8-9e61-eff6b9caa3f6.jpg"
  }
 }
