@@ -79,7 +79,7 @@ def trim(samples, thr=350, pad=0.06):
     return samples[max(0, a - p): min(len(samples), b + p)]
 
 
-def split_full(pcm, texts, shift=None):
+def split_full(pcm, texts, shift=None, at=None):
     """Potong audio satu panggilan jadi per adegan.
     Semua batas kalimat diperkirakan dari posisi huruf lalu dicocokkan berurutan ke jeda (diam) di audio."""
     win = int(.02 * SR)
@@ -104,6 +104,11 @@ def split_full(pcm, texts, shift=None):
     lens = [len(x) + 6 for x in sents]; tot = sum(lens)
     R = [r for r in runs if r[0] > first and r[1] < last]
     nb, nr = len(sents) - 1, len(R)
+    if at:   # SPLIT_AT (detik mulai tiap adegan ke-2 dst, dari engine/selaraskan.py): potong di jeda terdekat sebelum titik itu
+        mid0 = [(r[0] + r[1]) / 2 for r in R]
+        cuts = [int(mid0[min(range(len(R)), key=lambda j: abs(mid0[j] * win / SR - (t - .12)))]) for t in at]
+        bounds = [0] + [c * win for c in cuts] + [len(pcm)]
+        return [pcm[bounds[i]:bounds[i + 1]] for i in range(len(texts))]
     if nr < nb: sys.exit("gagal memotong audio per adegan (jeda terlalu sedikit)")
     mid = [(r[0] + r[1]) / 2 for r in R]; rl = [r[1] - r[0] for r in R]
     k = (last - first) / tot   # frame per huruf
@@ -267,7 +272,7 @@ def main():
                 open(f, "wb").write(tts(full_text, tcfg, key)); open(m, "w").write(mkey)
             full = pcm_of(open(f, "rb").read())
             if getattr(mod, "TEMPO", 1) != 1: full = tempo(full, mod.TEMPO)   # percepat/lambatkan tanpa ubah nada (ffmpeg atempo), tanpa panggilan TTS baru
-            seg = split_full(full, [says[i] for i in g], getattr(mod, "SPLIT_SHIFT", None) if len(groups) == 1 else None) if len(g) > 1 else [full]
+            seg = split_full(full, [says[i] for i in g], getattr(mod, "SPLIT_SHIFT", None) if len(groups) == 1 else None, getattr(mod, "SPLIT_AT", None) if len(groups) == 1 else None) if len(g) > 1 else [full]
             pcms += [trim(p) for p in seg]
 
     scenes, caps, t, clips, sfxs = [], [], 0.0, [], []
@@ -300,7 +305,7 @@ def main():
             else: ts = t + q
             sfxs.append((round(ts, 3), nm, vol))
         scenes.append(dict(id=sc["id"], type=sc["type"], variant=sc.get("variant"), kicker=sc["kicker"], sub=sc["sub"],
-                           start=round(t, 3), dur=round(dur, 3), data={k: v[k] for k in sc["data"]}, say=say))
+                           start=round(t, 3), dur=round(dur, 3), data=sc["vals"] if "vals" in sc else {k: v[k] for k in sc["data"]}, say=say))
         t += dur + GAP
     pad = getattr(mod, "END_PAD", 0)   # tahan adegan terakhir tanpa suara (untuk memenuhi durasi minimal)
     if pad:

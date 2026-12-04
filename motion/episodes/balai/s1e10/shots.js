@@ -246,3 +246,6 @@ export const SHOTS = {
       pulse(fin, seg(t, .2, .5) * (1 - seg(t, tr - .4, tr - .1))); show(q, seg(t, tr + .2, tr + .5) * (1 - seg(t, tc - .3, tc))); show(ab, seg(t, tc, tc + .4)); pulse(fol, seg(t, tf, tf + .3)) } };
   },
 };
+
+// ekspor helper untuk film Season 1 (episodes/balai/_s1/film.js)
+export { W, M4, Q, V3, S3, COL, LERP3, CA, CB, SK, kerumunan, parit, tangan, busur, panah, ZC, ZS, ARROWAT, kawanan, ransel, GELAP, obor, radio, peta, panahApi, JEBOL, WAR, api, serbu, tombak, spanduk, puing, jeramiTumpuk, sendiri, baliho, DAWN, cardAB, kadesZ, zArms, tumbang, cincinApi, NIGHT10 };
