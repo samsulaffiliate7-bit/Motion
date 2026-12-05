@@ -154,5 +154,6 @@ Aturan isi jadwal baru:
 | 2026-12-04 | balai | s1e10 | IG | 14:46 | D | 6b12390b90d05569cc9df067 | cover, musik, final S1 |
 | 2026-12-04 | balai | s1e10 | TikTok | 16:37 | D | 6b12390c90d05569cc9df085 | cover, final S1 |
 | 2026-12-05 | balai | film-s1 | YouTube | 13:23 | C | 6b13442ac76466d84f554d4d | FILM 16:9 15:17, musik |
-| 2026-12-05 | balai | film-s1 | IG | 16:52 | D | 6b13442bc76466d84f554d70 | FILM, cover, musik |
+| 2026-12-05 | balai | film-s1 | IG | 16:52 | D | 6b13442bc76466d84f554d70 | GAGAL (durasi) |
+| 2026-12-05 | balai | film-s1 | IG | 20:47 | F | 6b13e56defbec5e49c634e1e | FILM x1.03 14:50, cover, musik |
 | 2026-12-05 | balai | film-s1 | TikTok | 19:37 | E | 6b13442c35fd394a833c8403 | FILM, cover, musik |
